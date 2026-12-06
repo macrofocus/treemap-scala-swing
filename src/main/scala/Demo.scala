@@ -17,8 +17,12 @@ import javax.swing._
 
 object Demo {
   def main(args: Array[String]): Unit = {
-  //  TreeMap.setLicenseKey("My Company", "ABC12-ABC12-ABC12-ABC12-ABC12-ABC12")
+    // tag::licence[]
+    // The licence of the library (an app key from the App keys section of the account on treemap.com); without one, the views are marked
+    // com.macrofocus.licensing.MacrofocusLicensing.INSTANCE.register("MFL1.eyJ...")
+    // end::licence[]
 
+    // tag::model[]
     val inputStream: InputStream = getClass.getResourceAsStream("Forbes Global 2000 - 2021.json")
     val dataFrame: DataFrame[Integer, String, AnyRef] = JsonDataFrame.fromInputStream(inputStream)
     val treeMap: AbstractTreeMap[Integer, String] = new DefaultTreeMap[Integer, String](dataFrame)
@@ -51,7 +55,9 @@ object Demo {
     companySettings.setLabelingResizeTextToFitShape(true)
     companySettings.setLabelingVerticalAlignment(EnhancedLabel.CENTER)
     companySettings.setLabelingHorizontalAlignment(EnhancedLabel.CENTER)
+    // end::model[]
 
+    // tag::component[]
     val configuration: JPanel = createConfiguration(model, settings)
 
     val splitPane: JSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, true, configuration, treeMap.getComponent.getNativeComponent)
@@ -67,6 +73,7 @@ object Demo {
     frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE)
     frame.setLocationRelativeTo(null)
     frame.setVisible(true)
+    // end::component[]
   }
 
   private def createConfiguration(model: TreeMapModel[AbstractTreeMapNode[Integer, String], Integer, String], settings: TreeMapSettings[String]): JPanel = {
