@@ -13,6 +13,7 @@ tasks.withType<ScalaCompile>().configureEach {
     scalaCompileOptions.additionalParameters = listOf("-java-output-version", "17")
 }
 
+// tag::repositories[]
 repositories {
     maven { url = uri("https://maven.macrofocus.com/releases") }
     mavenCentral()
@@ -21,11 +22,14 @@ repositories {
 
     google()
 }
+// end::repositories[]
 
+// tag::attribute[]
 val frameworkAttribute = Attribute.of("mkui", String::class.java)
 configurations.all {
     attributes.attribute(frameworkAttribute, "swing")
 }
+// end::attribute[]
 
 dependencies {
     implementation("org.scala-lang:scala3-library_3:3.10.1")
@@ -38,11 +42,13 @@ dependencies {
         implementation(project(":mkui"))
         implementation(project(":treemap"))
     } else {
+        // tag::dependencies[]
         val macrofocusVersion = project.property("macrofocusVersion") as String
         implementation("org.macrofocus:macrofocus-common:$macrofocusVersion")
         implementation("org.molap:molap:$macrofocusVersion")
         implementation("org.mkui:mkui-swing:$macrofocusVersion")
         implementation("com.treemap:treemap-swing:$macrofocusVersion")
+        // end::dependencies[]
     }
 }
 
