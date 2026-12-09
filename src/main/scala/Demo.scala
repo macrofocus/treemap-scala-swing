@@ -31,7 +31,7 @@ object Demo {
     val settings: TreeMapSettings[String] = model.getSettings
 
     // General
-    settings.setRendering(RenderingFactory.getFLAT)
+    settings.setRendering(RenderingFactory.FLAT)
 
     // Group by
     settings.setGroupByColumns(util.Arrays.asList("Sector", "Industry"))
