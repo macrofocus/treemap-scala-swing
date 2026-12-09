@@ -132,7 +132,7 @@ object Demo {
   }
 
   private def createAlgorithmComboBox(settings: TreeMapColumnSettings): JComponent = {
-    val algorithmComboBox: JComboBox[Algorithm] = new JComboBox[Algorithm]((new SingleSelectionComboBoxModel[Algorithm](settings.getAlgorithmProperty, AlgorithmFactory.getInstance.getAlgorithms))) {
+    val algorithmComboBox: JComboBox[Algorithm] = new JComboBox[Algorithm]((new SingleSelectionComboBoxModel[Algorithm](settings.getAlgorithmProperty, AlgorithmFactory.getInstance.getEntries))) {
       override def getMaximumSize: Dimension = {
         return super.getPreferredSize
       }
@@ -141,7 +141,7 @@ object Demo {
   }
 
   private def createRenderingComboBox(settings: TreeMapSettings[String]): JComponent = {
-    val renderingComboBox: JComboBox[Rendering] = new JComboBox[Rendering]((new SingleSelectionComboBoxModel[Rendering](settings.getRenderingSelection, RenderingFactory.getInstance.getRenderings))) {
+    val renderingComboBox: JComboBox[Rendering] = new JComboBox[Rendering]((new SingleSelectionComboBoxModel[Rendering](settings.getRenderingSelection, RenderingFactory.getInstance.getEntries))) {
       override def getMaximumSize: Dimension = {
         return super.getPreferredSize
       }
