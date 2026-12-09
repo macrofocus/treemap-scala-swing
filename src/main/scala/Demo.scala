@@ -1,7 +1,10 @@
 // https://youtrack.jetbrains.com/issue/KT-44845
 //import com.treemap.DefaultTreeMap
 
-import com.treemap.{TreeMapModel, TreeMapSettings, _}
+import com.treemap.{TreeMapModel, _}
+import com.treemap.algorithm.{Algorithm, AlgorithmFactory}
+import com.treemap.rendering.{Rendering, RenderingFactory}
+import com.treemap.settings.{TreeMapColumnSettings, TreeMapSettings}
 import org.mkui.colormap.MutableColorMap
 import org.mkui.font.crossplatform.CPFont
 import org.mkui.swing.{HierarchicalComboBox, Orientation, SingleSelectionComboBoxModel}
