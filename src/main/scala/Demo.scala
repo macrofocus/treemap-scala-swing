@@ -9,7 +9,8 @@ import org.mkui.colormap.MutableColorMap
 import org.mkui.font.crossplatform.CPFont
 import org.mkui.swing.{HierarchicalComboBox, Orientation, SingleSelectionComboBoxModel}
 import org.molap.dataframe.{DataFrame, JsonDataFrame}
-import org.mkui.labeling.EnhancedLabel
+import com.treemap.HorizontalAlignment
+import com.treemap.VerticalAlignment
 import org.mkui.palette.{FixedPalette, PaletteFactory}
 
 import java.awt._
@@ -56,8 +57,8 @@ object Demo {
 
     companySettings.setLabelingMinimumCharactersToDisplay(5)
     companySettings.setLabelingResizeTextToFitShape(true)
-    companySettings.setLabelingVerticalAlignment(EnhancedLabel.CENTER)
-    companySettings.setLabelingHorizontalAlignment(EnhancedLabel.CENTER)
+    companySettings.setLabelingVerticalAlignment(VerticalAlignment.Center)
+    companySettings.setLabelingHorizontalAlignment(HorizontalAlignment.Center)
     // end::model[]
 
     // tag::component[]
